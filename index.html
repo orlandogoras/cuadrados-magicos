@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Los Maravillosos Cuadrados Mágicos</title>
+<style>
+:root{--bg:#EFFCF9;--card:#fff;--text:#23343A;--muted:#7A8A90;--accent:#00B4A0;--accent2:#2EC4B6;--yellow:#FFE8A3;--blue:#A8D8EA;--green:#B5EAD7;--green2:#2EC4B6;--border:#CDEDE6;--shadow:0 4px 14px rgba(0,180,160,.14);--radius:14px}
+[data-theme="dark"]{--bg:#14272A;--card:#1F3A3E;--text:#EFFCF9;--muted:#B8CBD0;--accent:#2EC4B6;--accent2:#2EC4B6;--yellow:#FFD93D;--blue:#4EC9F5;--green:#7ED6A8;--border:#33565A;--shadow:0 4px 14px rgba(0,0,0,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:calc(28px + env(safe-area-inset-bottom));font-size:clamp(.95rem,1rem + .2vw,1.05rem)}
+header{background:var(--card);padding:.9rem clamp(.8rem,3vw,1.4rem);display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;box-shadow:var(--shadow);position:sticky;top:0;z-index:10}
+h1{font-size:clamp(1.05rem,4.5vw,1.5rem);line-height:1.2;flex:1 1 220px}h1 span{color:var(--accent)}
+.btn{font-family:inherit;border:1px solid var(--border);background:var(--card);color:var(--text);padding:.6rem 1rem;border-radius:12px;font-weight:600;cursor:pointer;min-height:44px;touch-action:manipulation}
+.btn-primary{background:var(--accent);color:#fff;border:none;font-size:clamp(.95rem,3.8vw,1.05rem);padding:.75rem 1.2rem;width:100%;max-width:520px}.btn-primary:active{transform:scale(.98)}
+.btn-small{padding:.45rem .8rem;font-size:.85rem}.btn-blue{background:var(--accent2);color:#fff;border:none}
+main{max-width:1100px;margin:1rem auto;padding:0 clamp(.7rem,3vw,1.2rem);width:100%}
+.hero{background:linear-gradient(135deg,#FFE8A3,#A8E6DE,#A8D8EA);color:#23203A;border-radius:16px;padding:clamp(1rem,4vw,1.5rem);box-shadow:var(--shadow);margin-bottom:1.1rem}
+.hero h2{font-size:clamp(1.3rem,6vw,1.8rem);margin-bottom:.3rem;line-height:1.2}.hero p{max-width:850px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(.85rem,3.5vw,1.3rem);margin-bottom:1.1rem;box-shadow:var(--shadow);width:100%;overflow:hidden}
+.example-wrap{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start;margin-top:.8rem}
+.sums-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:.7rem;flex:1 1 260px;min-width:0}
+.sum-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.7rem .9rem;font-size:.9rem;overflow-wrap:anywhere}.sum-box b{color:var(--accent)}
+/* Cuadrado responsive: la tabla ocupa el ancho disponible, las celdas se reparten */
+.magic{border-collapse:separate;border-spacing:clamp(2px,.8vw,5px);background:var(--card);padding:clamp(4px,1.5vw,10px);border-radius:14px;border:1px solid var(--border);width:100%;max-width:430px;table-layout:fixed;margin:0 auto}
+.magic.small{max-width:480px}
+.magic td{width:auto;aspect-ratio:1/1;height:auto;text-align:center;font-weight:700;font-size:clamp(1rem,5vw,1.2rem);border-radius:clamp(6px,1.5vw,10px);background:var(--bg);border:1px solid var(--border);padding:0}
+.magic.small td{font-size:clamp(.9rem,4.2vw,1.05rem)}
+.magic td.given{background:var(--yellow);color:#23203A}
+.magic td input{width:100%;height:100%;min-height:44px;border:none;background:transparent;text-align:center;font:inherit;font-weight:700;font-size:inherit;color:var(--text);outline:none;border-radius:inherit;padding:0}
+.magic td input::-webkit-outer-spin-button,.magic td input::-webkit-inner-spin-button{-webkit-appearance:none}
+.magic td.correct{background:var(--green)!important;border-color:var(--green2)!important}.magic td.correct input{color:#14532D}
+.magic td.wrong{background:#FFC9C9!important;border-color:#FF6B6B!important}.magic td.wrong input{color:#7F1D1D}
+.square-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem}
+.badge{background:var(--yellow);color:#23203A;padding:.2rem .65rem;border-radius:20px;font-weight:700;font-size:.85rem;white-space:nowrap}.badge.blue{background:var(--blue)}
+.progress{font-weight:600;color:var(--muted);font-size:.93rem;margin-top:.6rem;overflow-wrap:anywhere}.progress b{color:var(--text)}
+.msg{margin-top:.5rem;font-weight:700;display:none;padding:.55rem .85rem;border-radius:10px;background:#E6F7EE;color:#14532D}.msg.show{display:block}
+.capture-box{background:var(--card);padding:clamp(4px,1.5vw,10px);border-radius:14px;border:1px solid var(--border);display:block;width:100%;max-width:480px;margin:0 auto}
+.controls-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:.9rem}
+.hint{font-size:.88rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(90px);background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:999px;font-weight:700;box-shadow:var(--shadow);z-index:99;transition:transform .3s ease;max-width:calc(100vw - 24px);text-align:center;font-size:.92rem}.toast.show{transform:translateX(-50%) translateY(0)}
+/* Tableta */
+@media(min-width:640px){.btn-primary{width:auto}.capture-box{margin:0}.magic{margin:0}.square-head .btn{margin-left:auto}}
+/* Escritorio: dos cuadrados lado a lado */
+@media(min-width:900px){#squares-container{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}.hero .controls-row{flex-wrap:nowrap}}
+/* Pantallas muy pequeñas */
+@media(max-width:380px){header{padding:.7rem}.btn{padding:.55rem .8rem}.magic{border-spacing:2px}.capture-box{padding:2px}}
+/* Pantallas muy grandes */
+@media(min-width:1400px){main{max-width:1200px}.magic{max-width:460px}.magic.small{max-width:520px}}
+/* Horizontal en móvil: que no se aplaste */
+@media(max-height:500px) and (orientation:landscape){.hero{padding:.8rem}.hero h2{font-size:1.2rem}.magic{max-width:320px}.magic.small{max-width:360px}}
+/* Respeta “reducir movimiento” */
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>✨ <span>Los Maravillosos Cuadrados Mágicos</span> 🔢</h1><button class="btn" id="themeBtn" onclick="toggleTheme()">🌙 Modo oscuro</button></header>
+<main>
+<div class="hero"><h2>¿Qué es un cuadrado mágico?</h2><p>Es un cuadro con números diferentes, ordenados de tal forma que <b>al sumar los números de cada fila, de cada columna y de cada diagonal, siempre da el mismo resultado</b>. Tu misión es descubrir los números que faltan.</p><div class="controls-row"><button class="btn btn-primary" id="generateBtn" onclick="generateAll()">🎲 Generar 2 nuevos cuadrados mágicos</button><span class="hint" id="roundInfo">Ronda 1 • Cada vez salen números y casillas vacías diferentes.</span></div></div>
+
+<div class="card"><h3>📖 Ejemplo de 3 × 3 — Todas las líneas suman 15</h3><p>Observa este ejemplo ya completo. <b>Todas</b> las filas, <b>todas</b> las columnas y <b>las 2 diagonales</b> suman lo mismo.</p><div class="example-wrap"><table class="magic"><tr><td class="given">8</td><td class="given">1</td><td class="given">6</td></tr><tr><td class="given">3</td><td class="given">5</td><td class="given">7</td></tr><tr><td class="given">4</td><td class="given">9</td><td class="given">2</td></tr></table><div class="sums-grid"><div class="sum-box"><b>Filas</b><br>Fila 1: 8 + 1 + 6 = 15<br>Fila 2: 3 + 5 + 7 = 15<br>Fila 3: 4 + 9 + 2 = 15</div><div class="sum-box"><b>Columnas</b><br>Columna 1: 8 + 3 + 4 = 15<br>Columna 2: 1 + 5 + 9 = 15<br>Columna 3: 6 + 7 + 2 = 15</div><div class="sum-box"><b>Diagonales</b><br>Diagonal ↘: 8 + 5 + 2 = 15<br>Diagonal ↙: 6 + 5 + 4 = 15<br><br>✅ 3 filas + 3 columnas + 2 diagonales = <b>8 líneas que suman 15</b></div></div></div></div>
+
+<div id="squares-container"></div>
+</main>
+<div class="toast" id="toast">✨ ¡Nuevos cuadrados listos!</div>
+<script>
+let theme=localStorage.getItem('maravillosos_theme')||'light';
+let roundNum=parseInt(localStorage.getItem('maravillosos_round')||'1',10);
+function applyTheme(){document.documentElement.setAttribute('data-theme',theme);document.getElementById('themeBtn').textContent=theme==='light'?'🌙 Modo oscuro':'☀️ Modo claro';}
+function toggleTheme(){theme=theme==='light'?'dark':'light';localStorage.setItem('maravillosos_theme',theme);applyTheme();}
+function siamese(n,start){let a=Array.from({length:n},()=>Array(n).fill(0));let r=0,c=Math.floor(n/2);for(let k=0;k<n*n;k++){a[r][c]=start+k;let nr=(r-1+n)%n,nc=(c+1)%n;if(a[nr][nc]!==0){r=(r+1)%n;}else{r=nr;c=nc;}}return a;}
+function magic4(start){let b=[[16,2,3,13],[5,11,10,8],[9,7,6,12],[4,14,15,1]];return b.map(row=>row.map(v=>v+start-1));}
+function solutionFor(n,s){return n===4?magic4(s):siamese(n,s);}
+function shuffle(a){return a.sort(()=>Math.random()-.5);}
+function pickStart(n){let o=n===3?[1,2,3,4,5,6,7,8,10,12]:[1,2,3,4,5,6,8,10];return o[Math.floor(Math.random()*o.length)];}
+function allLines(n){let L=[];for(let r=0;r<n;r++){let l=[];for(let c=0;c<n;c++)l.push(r+'-'+c);L.push(l);}for(let c=0;c<n;c++){let l=[];for(let r=0;r<n;r++)l.push(r+'-'+c);L.push(l);}let d1=[],d2=[];for(let i=0;i<n;i++){d1.push(i+'-'+i);d2.push(i+'-'+(n-1-i));}L.push(d1);L.push(d2);return L;}
+function findHideSet(n,chosen,hideCount){let lines=allLines(n);let cs=new Set(chosen);let cand=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++){let k=r+'-'+c;if(!cs.has(k))cand.push(k);}let others=lines.filter(l=>l.join(',')!==chosen.join(','));let valid=s=>s.size===hideCount&&others.every(l=>l.some(k=>s.has(k)));for(let t=0;t<2000;t++){let s=cand.slice();shuffle(s);let set=new Set(s.slice(0,hideCount));if(valid(set))return set;}let set=new Set(),unc=others.slice();while(set.size<hideCount&&unc.length){let best=null,bs=-1;cand.forEach(k=>{if(set.has(k))return;let sc=unc.filter(l=>l.includes(k)).length;if(sc>bs){bs=sc;best=k;}});if(!best)break;set.add(best);unc=unc.filter(l=>!l.includes(best));}let rest=cand.filter(k=>!set.has(k));shuffle(rest);for(let k of rest){if(set.size>=hideCount)break;set.add(k);}return set;}
+function generateOne(n,title,hideCount){let start=pickStart(n),sol=solutionFor(n,start),end=start+n*n-1,lines=allLines(n),chosen=lines[Math.floor(Math.random()*lines.length)],hide=findHideSet(n,chosen,hideCount),id='sq-'+n+'-'+Date.now()+'-'+Math.floor(Math.random()*1000),cls=n===3?'':'small',rows='';for(let r=0;r<n;r++){rows+='<tr>';for(let c=0;c<n;c++){let k=r+'-'+c;if(hide.has(k))rows+='<td><input type="number" inputmode="numeric" min="'+start+'" max="'+end+'" placeholder="?" oninput="checkCell(this,'+sol[r][c]+')"></td>';else rows+='<td class="given">'+sol[r][c]+'</td>';}rows+='</tr>';}return{html:'<div class="card"><div class="square-head"><div><span class="badge '+(n===4?'blue':'')+'">'+title+'</span><div style="font-size:.92rem;color:var(--muted);margin-top:.3rem">Números del '+start+' al '+end+', sin repetir.</div></div><button class="btn btn-small btn-blue" onclick="copySquare(\''+id+'\')">📋 Copiar captura + retroalimentación</button></div><div class="capture-box" id="'+id+'"><table class="magic '+cls+'">'+rows+'</table><div class="progress" id="prog-'+id+'">Completado: <b>0 / '+hideCount+'</b> casillas correctas</div><div class="msg" id="msg-'+id+'">🎉 ¡Perfecto! ¡Este cuadrado ya es mágico!</div></div></div>',hideCount:hideCount,id:id};}
+let toastTimer=null;
+function showToast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function renderInitial(){let a=generateOne(3,'Cuadrado 3 × 3',3),b=generateOne(4,'Cuadrado 4 × 4',8);document.getElementById('squares-container').innerHTML=a.html+b.html;window._m={};window._m[a.id]=a.hideCount;window._m[b.id]=b.hideCount;}
+function generateAll(){let btn=document.getElementById('generateBtn');btn.textContent='✨ ¡Generando nuevos cuadrados...!';btn.disabled=true;setTimeout(()=>{renderInitial();roundNum++;localStorage.setItem('maravillosos_round',String(roundNum));let time=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('roundInfo').textContent='Ronda '+roundNum+' • Generado a las '+time+' • Números y casillas diferentes a la ronda anterior.';btn.textContent='🎲 Generar 2 nuevos cuadrados mágicos';btn.disabled=false;showToast('✨ ¡Listo! Ronda '+roundNum+' generada a las '+time);document.getElementById('squares-container').scrollIntoView({behavior:'smooth',block:'start'});},350);}
+function checkCell(input,correct){let td=input.parentElement,v=parseInt(input.value,10);td.classList.remove('correct','wrong');if(isNaN(v)){updateProgress(input);return;}if(v===correct){td.classList.add('correct');input.disabled=true;input.blur();}else{td.classList.add('wrong');}updateProgress(input);}
+function updateProgress(input){let box=input.closest('.capture-box');if(!box)return;let id=box.id,total=window._m[id]||0,done=input.closest('.card').querySelectorAll('td.correct').length,prog=document.getElementById('prog-'+id);if(prog)prog.innerHTML='Completado: <b>'+done+' / '+total+'</b> casillas correctas'+(done===total&&total>0?' — ¡Cuadrado mágico completo!':'');let msg=document.getElementById('msg-'+id);if(msg)msg.classList.toggle('show',done===total&&total>0);}
+function getGridText(el){return [...el.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('td')].map(td=>{let i=td.querySelector('input');return i?(i.value||'?'):td.textContent.trim();}).join('\t')).join('\n');}
+async function copySquare(id){let el=document.getElementById(id),rows=getGridText(el),prog=document.getElementById('prog-'+id),msg=document.getElementById('msg-'+id),feedback=(prog?prog.textContent:'')+(msg&&msg.classList.contains('show')?'\n'+msg.textContent:''),fullText='LOS MARAVILLOSOS CUADRADOS MÁGICOS\n'+rows+'\n\nRETROALIMENTACIÓN:\n'+feedback;try{let n=el.querySelectorAll('tr').length,cell=64,pad=14,W=n*cell+pad*2,H=n*cell+pad*2+44,canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--card').trim()||'#fff';ctx.fillRect(0,0,W,H);ctx.font='700 15px system-ui,Arial';ctx.fillStyle='#23343A';ctx.fillText('LOS MARAVILLOSOS CUADRADOS MÁGICOS',pad,22);let trs=[...el.querySelectorAll('tr')];trs.forEach((tr,ri)=>{[...tr.querySelectorAll('td')].forEach((td,ci)=>{let x=pad+ci*cell,y=32+ri*cell,i=td.querySelector('input'),val=i?(i.value||'?'):td.textContent.trim(),ok=td.classList.contains('correct');ctx.fillStyle=ok?'#B5EAD7':(td.classList.contains('given')?'#FFE8A3':'#EFFCF9');ctx.strokeStyle='#CDEDE6';ctx.beginPath();ctx.roundRect(x,y,cell-4,cell-4,10);ctx.fill();ctx.stroke();ctx.fillStyle='#23343A';ctx.font='700 20px system-ui,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(val,x+(cell-4)/2,y+(cell-4)/2);});});ctx.textAlign='left';ctx.font='600 13px system-ui,Arial';ctx.fillText(feedback,pad,H-10);canvas.toBlob(async blob=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);try{await navigator.clipboard.writeText(fullText);}catch(e){}alert('¡Copiado!\n\nSe copió la imagen del cuadrado con su retroalimentación.\nY también quedó copiado este texto:\n\n'+fullText);}catch(e){navigator.clipboard.writeText(fullText).then(()=>alert('Copiado como texto con retroalimentación:\n\n'+fullText));}},'image/png');}catch(e){navigator.clipboard.writeText(fullText).then(()=>alert('Copiado como texto:\n\n'+fullText));}}
+applyTheme();document.getElementById('roundInfo').textContent='Ronda '+roundNum+' • Cada vez salen números y casillas vacías diferentes.';renderInitial();
+</script>
+</body>
+</html>
